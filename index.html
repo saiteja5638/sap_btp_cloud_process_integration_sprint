@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPI Course Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --w1: #7C3AED; --w1l: #EDE9FE; --w1m: #C4B5FD; --w1d: #4C1D95;
+  --w2: #059669; --w2l: #D1FAE5; --w2m: #6EE7B7; --w2d: #064E3B;
+  --w3: #2563EB; --w3l: #DBEAFE; --w3m: #93C5FD; --w3d: #1E3A8A;
+  --w4: #9333EA; --w4l: #F3E8FF; --w4m: #D8B4FE; --w4d: #581C87;
+  --w5: #EA580C; --w5l: #FFF7ED; --w5m: #FDBA74; --w5d: #7C2D12;
+  --w6: #0891B2; --w6l: #ECFEFF; --w6m: #67E8F9; --w6d: #164E63;
+  --bg: #0A0A0F;
+  --surface: #12121A;
+  --surface2: #1A1A26;
+  --border: rgba(255,255,255,0.06);
+  --text: #F1F0F7;
+  --muted: #7B7A8E;
+  --accent: #7C3AED;
+  --radius: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(124,58,237,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(8,145,178,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(37,99,235,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 64px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #F1F0F7 0%, #9B8FCA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+.week-section {
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.week-section.visible {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.week-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.week-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 32px;
+}
+.week-badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 16px;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+}
+.week-line {
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+.sessions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.session-card {
+  position: relative;
+  border-radius: var(--radius);
+  border: 0.5px solid var(--border);
+  padding: 16px 14px 14px;
+  cursor: pointer;
+  background: var(--surface);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+.session-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: var(--radius);
+}
+.session-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+.session-card:hover::before { opacity: 1; }
+.session-card:active { transform: translateY(-2px) scale(1.005); }
+
+.session-card.tbd {
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+
+.s-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+.s-title {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.s-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 100px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  background: rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+.w1-card { background: linear-gradient(145deg, #12101E, #160E2A); }
+.w1-card:hover { box-shadow: 0 16px 48px rgba(124,58,237,0.25), 0 0 0 0.5px rgba(196,181,253,0.3); border-color: rgba(196,181,253,0.3); }
+.w1-card::before { background: radial-gradient(ellipse at top left, rgba(124,58,237,0.12), transparent 70%); }
+.w1-card .s-num { color: var(--w1m); }
+.w1-card .s-title { color: #E9D5FF; }
+.w1-card .chip { background: rgba(124,58,237,0.2); color: var(--w1m); border: 0.5px solid rgba(196,181,253,0.2); }
+.w1-badge { background: rgba(124,58,237,0.15); color: var(--w1m); border: 0.5px solid rgba(196,181,253,0.25); }
+
+.w2-card { background: linear-gradient(145deg, #0E1A14, #0A1F14); }
+.w2-card:hover { box-shadow: 0 16px 48px rgba(5,150,105,0.2), 0 0 0 0.5px rgba(110,231,183,0.3); border-color: rgba(110,231,183,0.3); }
+.w2-card::before { background: radial-gradient(ellipse at top left, rgba(5,150,105,0.1), transparent 70%); }
+.w2-card .s-num { color: var(--w2m); }
+.w2-card .s-title { color: #A7F3D0; }
+.w2-card .chip { background: rgba(5,150,105,0.2); color: var(--w2m); border: 0.5px solid rgba(110,231,183,0.2); }
+.w2-badge { background: rgba(5,150,105,0.15); color: var(--w2m); border: 0.5px solid rgba(110,231,183,0.25); }
+
+.w3-card { background: linear-gradient(145deg, #0D1626, #0A1422); }
+.w3-card:hover { box-shadow: 0 16px 48px rgba(37,99,235,0.2), 0 0 0 0.5px rgba(147,197,253,0.3); border-color: rgba(147,197,253,0.3); }
+.w3-card::before { background: radial-gradient(ellipse at top left, rgba(37,99,235,0.1), transparent 70%); }
+.w3-card .s-num { color: var(--w3m); }
+.w3-card .s-title { color: #BFDBFE; }
+.w3-card .chip { background: rgba(37,99,235,0.2); color: var(--w3m); border: 0.5px solid rgba(147,197,253,0.2); }
+.w3-badge { background: rgba(37,99,235,0.15); color: var(--w3m); border: 0.5px solid rgba(147,197,253,0.25); }
+
+.w4-card { background: linear-gradient(145deg, #14101E, #180D26); }
+.w4-card:hover { box-shadow: 0 16px 48px rgba(147,51,234,0.2), 0 0 0 0.5px rgba(216,180,254,0.3); border-color: rgba(216,180,254,0.3); }
+.w4-card::before { background: radial-gradient(ellipse at top left, rgba(147,51,234,0.1), transparent 70%); }
+.w4-card .s-num { color: var(--w4m); }
+.w4-card .s-title { color: #E9D5FF; }
+.w4-card .chip { background: rgba(147,51,234,0.2); color: var(--w4m); border: 0.5px solid rgba(216,180,254,0.2); }
+.w4-badge { background: rgba(147,51,234,0.15); color: var(--w4m); border: 0.5px solid rgba(216,180,254,0.25); }
+
+.w5-card { background: linear-gradient(145deg, #1A1108, #1C0F06); }
+.w5-card:hover { box-shadow: 0 16px 48px rgba(234,88,12,0.2), 0 0 0 0.5px rgba(253,186,116,0.3); border-color: rgba(253,186,116,0.3); }
+.w5-card::before { background: radial-gradient(ellipse at top left, rgba(234,88,12,0.1), transparent 70%); }
+.w5-card .s-num { color: var(--w5m); }
+.w5-card .s-title { color: #FED7AA; }
+.w5-card .chip { background: rgba(234,88,12,0.2); color: var(--w5m); border: 0.5px solid rgba(253,186,116,0.2); }
+.w5-badge { background: rgba(234,88,12,0.15); color: var(--w5m); border: 0.5px solid rgba(253,186,116,0.25); }
+
+.w6-card { background: linear-gradient(145deg, #0A1820, #081622); }
+.w6-card:hover { box-shadow: 0 16px 48px rgba(8,145,178,0.2), 0 0 0 0.5px rgba(103,232,249,0.3); border-color: rgba(103,232,249,0.3); }
+.w6-card::before { background: radial-gradient(ellipse at top left, rgba(8,145,178,0.1), transparent 70%); }
+.w6-card .s-num { color: var(--w6m); }
+.w6-card .s-title { color: #A5F3FC; }
+.w6-card .chip { background: rgba(8,145,178,0.2); color: var(--w6m); border: 0.5px solid rgba(103,232,249,0.2); }
+.w6-badge { background: rgba(8,145,178,0.15); color: var(--w6m); border: 0.5px solid rgba(103,232,249,0.25); }
+
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 100;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+.panel-overlay.open {
+  background: rgba(0,0,0,0.6);
+  pointer-events: all;
+  backdrop-filter: blur(4px);
+}
+
+.detail-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(520px, 92vw);
+  background: #0F0F1C;
+  border-left: 0.5px solid var(--border);
+  z-index: 101;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.detail-panel.open {
+  transform: translateX(0);
+}
+
+.panel-top {
+  padding: 28px 28px 0;
+}
+.panel-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 0.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 24px;
+  transition: all 0.2s;
+}
+.panel-close:hover { background: var(--surface); color: var(--text); }
+
+.panel-week-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.panel-session-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.panel-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+.panel-divider {
+  height: 0.5px;
+  background: var(--border);
+  margin: 0 -28px 24px;
+}
+.panel-body {
+  padding: 0 28px 40px;
+  flex: 1;
+}
+.panel-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #C4C2D4;
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+.panel-section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.topic-list {
+  list-style: none;
+  margin-bottom: 28px;
+}
+.topic-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #D4D2E0;
+  padding: 9px 0;
+  border-bottom: 0.5px solid var(--border);
+  line-height: 1.5;
+}
+.topic-list li:last-child { border-bottom: none; }
+.topic-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.panel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.panel-chip {
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-weight: 400;
+}
+
+.panel-loader {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0;
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--surface) 50%, var(--surface2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+  50% { opacity: 0.6; box-shadow: 0 0 4px var(--accent); }
+}
+
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+.orb1 { width: 500px; height: 500px; background: #7C3AED; top: -100px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: #2563EB; bottom: -80px; right: -80px; animation-delay: -4s; }
+.orb3 { width: 300px; height: 300px; background: #0891B2; top: 50%; left: 50%; animation-delay: -8s; }
+@keyframes orbFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(30px, 20px) scale(1.05); }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7C3AED, #2563EB, #0891B2);
+  z-index: 200;
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .sessions { grid-template-columns: repeat(2, 1fr); }
+  .detail-panel { width: 100vw; }
+}
+@media (max-width: 480px) {
+  .sessions { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="page">
+  <div class="hero">
+    <div class="hero-tag">SAP BTP · Cloud Platform Integration</div>
+    <h1>CPI Course Roadmap</h1>
+    <p class="hero-sub">6 weeks · 30 sessions · Enterprise Integration on BTP</p>
+  </div>
+
+  <div id="courseMap"></div>
+</div>
+
+<div class="panel-overlay" id="overlay" onclick="closePanel()"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="panel-top">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <div id="panelWeekTag" class="panel-week-tag"></div>
+    <div id="panelSessionNum" class="panel-session-num"></div>
+    <div id="panelTitle" class="panel-title"></div>
+    <div class="panel-divider"></div>
+  </div>
+  <div class="panel-body">
+    <div id="panelContent"></div>
+  </div>
+</div>
+
+<script>
+const weeks = [
+  // ── WEEK 1 (shared with CAPM) ────────────────────────────────────────
+  {
+    num: 1, label: "Week 1", title: "SAP BTP Foundations",
+    colorClass: "w1", badgeClass: "w1-badge", cardClass: "w1-card",
+    accentColor: "#7C3AED", dotColor: "#C4B5FD",
+    sessions: [
+      {
+        num: "S1", title: "What is SAP BTP?",
+        chips: ["BTP overview", "cloud platform"],
+        desc: "SAP Business Technology Platform (BTP) is SAP's unified cloud platform that brings together data management, analytics, application development, automation, and integration capabilities. In this session you will understand why BTP exists, how it compares to traditional SAP ERP deployments, and what kind of applications and services you can build and run on it.",
+        topics: [
+          "History and evolution of SAP's cloud strategy",
+          "BTP pillars: Database & Data Management, Analytics, Application Development, Integration",
+          "Global data centers and BTP regions",
+          "BTP vs. traditional SAP On-Premise — key differences",
+          "Real-world use cases companies are solving with BTP"
+        ],
+        tags: ["SAP BTP", "Cloud Platform", "Enterprise IT", "SaaS / PaaS"]
+      },
+      {
+        num: "S2", title: "BTP Cockpit & Account Structure",
+        chips: ["cockpit", "subaccounts"],
+        desc: "The BTP Cockpit is your central control plane for everything on the platform. This session walks through the account hierarchy — Global Account → Directories → Subaccounts — and teaches you how to navigate the Cockpit, set up your trial account, and understand service entitlements.",
+        topics: [
+          "Global account vs. subaccount hierarchy",
+          "Setting up a BTP Trial account step by step",
+          "Navigating the BTP Cockpit interface",
+          "Entitlements, quotas and service plans",
+          "Cloud Foundry environment vs. Kyma environment"
+        ],
+        tags: ["BTP Cockpit", "Subaccounts", "Trial Account", "Entitlements"]
+      },
+      {
+        num: "S3", title: "SAP CPI — What & Why",
+        chips: ["CPI intro", "integration"],
+        desc: "SAP Cloud Platform Integration (CPI), now part of SAP Integration Suite, is SAP's iPaaS solution for connecting cloud and on-premise systems. This session introduces the CPI philosophy — pre-built adapters, iFlow-based message processing, and a browser-native design environment — and explains why it replaces traditional middleware like SAP PI/PO.",
+        topics: [
+          "What is SAP Integration Suite and where CPI fits",
+          "CPI vs SAP PI/PO — evolution of SAP middleware",
+          "Core CPI concepts: iFlow, adapter, channel, message",
+          "Supported integration patterns: A2A, B2B, B2G",
+          "Real-world scenarios: S/4 to Salesforce, EDI, REST APIs"
+        ],
+        tags: ["CPI", "iPaaS", "Integration Suite", "iFlow", "SAP PI/PO"]
+      },
+      {
+        num: "S4", title: "Dev Environment Setup",
+        chips: ["VS Code", "BAS", "CPI tenant"],
+        desc: "Before building your first iFlow, you need the right tooling and access configured. This session covers activating the Integration Suite on your BTP trial, accessing the CPI Web UI, and setting up SAP Business Application Studio (BAS) as a complementary editor for Groovy scripts and XSLT mappings.",
+        topics: [
+          "Activating SAP Integration Suite on BTP trial",
+          "Navigating the Integration Suite launchpad",
+          "First look at the CPI Design workspace",
+          "Setting up SAP Business Application Studio (BAS) on BTP",
+          "Connecting BAS to your CPI tenant for script editing"
+        ],
+        tags: ["Integration Suite", "BAS", "CPI Design", "trial setup", "launchpad"]
+      },
+      {
+        num: "S5", title: "BTP Services & Initial Steps",
+        chips: ["HANA Cloud", "CF", "service binding"],
+        desc: "This session bridges theory and hands-on practice. You will provision key BTP services relevant to integration — SAP Integration Suite, Process Integration Runtime, and Connectivity Service — and understand how Cloud Foundry orgs, spaces, and service bindings work together to support CPI message processing in the cloud.",
+        topics: [
+          "Provisioning SAP Integration Suite from the Cockpit",
+          "Cloud Foundry orgs and spaces explained",
+          "What is a service instance and a service binding?",
+          "Connectivity Service for on-premise integration",
+          "Overview of Process Integration Runtime service plan"
+        ],
+        tags: ["Integration Suite", "Cloud Foundry", "Service Binding", "Connectivity", "PI Runtime"]
+      }
+    ]
+  },
+
+  // ── WEEK 2 — APIs & Integration Starting Points ─────────────────────
+  {
+    num: 2, label: "Week 2", title: "APIs & Integration Basics",
+    colorClass: "w2", badgeClass: "w2-badge", cardClass: "w2-card",
+    accentColor: "#059669", dotColor: "#6EE7B7",
+    sessions: [
+      {
+        num: "S1", title: "API Management on BTP",
+        chips: ["API portal", "API Management"],
+        desc: "SAP API Management is the gateway layer of SAP Integration Suite that lets you publish, govern, and monetize APIs. This session introduces the API Management component — its architecture, the API Portal and Developer Portal — and shows how it sits alongside CPI to form a complete integration landscape.",
+        topics: [
+          "What is API Management and where it fits in Integration Suite",
+          "API Portal vs. Developer Portal — roles and responsibilities",
+          "Understanding API Products, API Providers, and API Proxies",
+          "How API Management complements CPI iFlows",
+          "Activating API Management capability in Integration Suite"
+        ],
+        tags: ["API Management", "API Portal", "Developer Portal", "Integration Suite"]
+      },
+      {
+        num: "S2", title: "API Proxy Design",
+        chips: ["proxy", "policies"],
+        desc: "An API Proxy is a managed façade in front of a backend service. This session walks through creating an API Proxy from an existing backend URL, configuring target endpoints, and applying policies — such as rate limiting, authentication, and transformation — to control how consumers interact with the API.",
+        topics: [
+          "Creating an API Proxy from a backend URL in the API Portal",
+          "Proxy endpoint vs. target endpoint configuration",
+          "Applying policies: Quota, Spike Arrest, Verify API Key",
+          "Request and response flow in an API Proxy",
+          "Testing the proxy using the built-in trace and test console"
+        ],
+        tags: ["API Proxy", "policies", "quota", "spike arrest", "API Portal"]
+      },
+      {
+        num: "S3", title: "Integration Starting & Mapping",
+        chips: ["message mapping", "iFlow start"],
+        desc: "Every CPI integration begins with a trigger and transforms data along the way. This session covers starting an iFlow — using timer, HTTP, or SFTP triggers — and introduces message mapping, the graphical tool that transforms source message structures into target formats using drag-and-drop field mapping.",
+        topics: [
+          "iFlow trigger types: Timer, HTTP sender, SFTP, JMS",
+          "Creating your first iFlow and running it end to end",
+          "Introduction to the Message Mapping editor",
+          "Mapping source and target message structures graphically",
+          "Using standard functions: string, arithmetic, date formatting"
+        ],
+        tags: ["iFlow", "message mapping", "timer trigger", "HTTP sender", "CPI Design"]
+      },
+      {
+        num: "S4", title: "Integrating APIs with iFlow",
+        chips: ["HTTP adapter", "REST"],
+        desc: "CPI iFlows can both expose and consume REST APIs. This session shows how to expose an iFlow as an HTTP endpoint so external systems can call it, and how to use the HTTP Request Reply step to call an external REST API from inside an iFlow — connecting API Management and CPI together.",
+        topics: [
+          "Configuring an HTTP Sender adapter to expose an iFlow",
+          "Securing the endpoint with Client Credentials / Basic Auth",
+          "Using the HTTP Request Reply step to call external REST APIs",
+          "Reading and writing HTTP headers inside an iFlow",
+          "End-to-end: API Proxy → CPI iFlow → backend REST API"
+        ],
+        tags: ["HTTP adapter", "REST", "Request Reply", "API Proxy", "sender channel"]
+      },
+      {
+        num: "S5", title: "OData & SOAP Adapters",
+        chips: ["OData", "SOAP"],
+        desc: "SAP back-end systems predominantly speak OData and SOAP. This session introduces the OData Sender and Receiver adapters and the SOAP adapter, demonstrating how to consume an S/4 HANA OData service and a third-party SOAP web service from within a single CPI iFlow.",
+        topics: [
+          "OData Receiver adapter: connecting to S/4 HANA OData APIs",
+          "Query options: $filter, $select, $top in OData adapter",
+          "SOAP Receiver adapter: WSDL import and operation selection",
+          "Handling SOAP faults and OData error responses",
+          "Comparing OData V2 vs V4 support in CPI adapters"
+        ],
+        tags: ["OData adapter", "SOAP adapter", "S/4 HANA", "WSDL", "receiver channel"]
+      }
+    ]
+  },
+
+  // ── WEEK 3 — Message Processing & Transformation ────────────────────
+  {
+    num: 3, label: "Week 3", title: "Message Processing",
+    colorClass: "w3", badgeClass: "w3-badge", cardClass: "w3-card",
+    accentColor: "#2563EB", dotColor: "#93C5FD",
+    sessions: [
+      {
+        num: "S1", title: "Content Modifier & Message Log",
+        chips: ["headers", "properties"],
+        desc: "The Content Modifier is the most frequently used CPI step — it lets you set, read, and transform message headers, exchange properties, and body content. This session teaches how to use it effectively alongside the Message Log step to trace message payloads during development and debugging.",
+        topics: [
+          "Content Modifier: setting Message Headers vs. Exchange Properties",
+          "Accessing dynamic values with ${header.name} and ${property.name}",
+          "Overwriting message body with static or dynamic content",
+          "Enabling and reading the Message Log (payload logging)",
+          "Trace mode in CPI: live message inspection during testing"
+        ],
+        tags: ["Content Modifier", "Message Header", "Exchange Property", "trace", "payload log"]
+      },
+      {
+        num: "S2", title: "XSLT & Value Mapping",
+        chips: ["XSLT", "value map"],
+        desc: "XSLT (eXtensible Stylesheet Language Transformations) is the standard for complex XML-to-XML transformations. This session covers writing XSLT stylesheets for structural transformations and using CPI's Value Mapping artifact to convert code lists — like SAP order statuses to Salesforce equivalents — at runtime.",
+        topics: [
+          "Writing XSLT 1.0 / 2.0 stylesheets for XML transformation",
+          "Uploading and referencing XSLT files in an iFlow",
+          "Creating a Value Mapping artifact in the Design workspace",
+          "Calling Value Mapping from an iFlow using the Value Mapping step",
+          "Handling missing mappings and default values gracefully"
+        ],
+        tags: ["XSLT", "Value Mapping", "XML transformation", "code conversion", "mapping artifact"]
+      },
+      {
+        num: "S3", title: "Groovy Scripts in CPI",
+        chips: ["Groovy", "scripting"],
+        desc: "When graphical mapping and XSLT are not enough, Groovy scripting gives you full programmatic control over the message. This session introduces Groovy scripting inside CPI — the Message and Exchange API, reading and writing body/headers, calling external Java libraries, and debugging scripts with trace logs.",
+        topics: [
+          "Adding a Script step to an iFlow and writing Groovy code",
+          "The Message and Exchange objects: getBody(), setBody(), getHeaders()",
+          "Reading JSON and XML payloads with Groovy's XmlSlurper / JsonSlurper",
+          "Calling the CPI API to read Value Mappings from Groovy",
+          "Error handling: throwing MessageTransformationException"
+        ],
+        tags: ["Groovy", "Script step", "Message API", "XmlSlurper", "exception handling"]
+      },
+      {
+        num: "S4", title: "Splitter & Gatherer Patterns",
+        chips: ["splitter", "aggregator"],
+        desc: "Enterprise integration often involves processing batches of records. The Splitter pattern breaks one large message into many individual messages; the Gatherer (Aggregator) collects them back into one. This session covers both patterns, including the General Splitter, Iterating Splitter, and Gather steps in CPI.",
+        topics: [
+          "General Splitter: splitting by XPath expression or line break",
+          "Iterating Splitter: processing each item in a JSON/XML array",
+          "Parallel vs. sequential processing of split messages",
+          "Aggregator (Gather) step: correlation expressions and completion conditions",
+          "Combining Splitter + Groovy + Receiver for bulk insert scenarios"
+        ],
+        tags: ["Splitter", "Aggregator", "parallel processing", "batch", "iFlow pattern"]
+      },
+      {
+        num: "S5", title: "Router & Filter Steps",
+        chips: ["router", "conditions"],
+        desc: "Not all messages should follow the same path. The Router step conditionally routes messages to different branches based on header or payload content, while the Filter step removes unwanted items from a collection. This session shows how to design conditional iFlow logic using these two core routing steps.",
+        topics: [
+          "Adding a Router step with multiple branches in an iFlow",
+          "Writing routing conditions using XPath, headers, and properties",
+          "Default route: handling unmatched conditions safely",
+          "Filter step: selecting elements from a repeating structure",
+          "Combining Router with parallel branching for multi-target dispatch"
+        ],
+        tags: ["Router", "Filter", "XPath conditions", "branching", "multi-target"]
+      }
+    ]
+  },
+
+  // ── WEEK 4 — Security, Error Handling & Adapters ────────────────────
+  {
+    num: 4, label: "Week 4", title: "Security & Error Handling",
+    colorClass: "w4", badgeClass: "w4-badge", cardClass: "w4-card",
+    accentColor: "#9333EA", dotColor: "#D8B4FE",
+    sessions: [
+      {
+        num: "S1", title: "Security Material & Credentials",
+        chips: ["keystore", "OAuth2"],
+        desc: "Secure integration requires proper credential management. CPI provides a Security Material store where you manage OAuth2 credentials, Basic Auth user credentials, X.509 certificates, and SSH keys — all referenced by alias in iFlows rather than hardcoded. This session covers the full lifecycle of security artifacts in CPI.",
+        topics: [
+          "Types of security material: User Credentials, OAuth2, Keystore entries",
+          "Adding credentials in Monitor → Security Material",
+          "Referencing security material by alias in adapter configuration",
+          "Importing and managing X.509 certificates in the Keystore",
+          "Rotating credentials without redeploying iFlows"
+        ],
+        tags: ["Security Material", "OAuth2", "Keystore", "User Credentials", "certificate"]
+      },
+      {
+        num: "S2", title: "Exception Handling & Alerts",
+        chips: ["exception", "error end"],
+        desc: "Robust integrations must handle failures gracefully. CPI provides exception sub-processes, error end events, and the Dead Letter Queue concept for unrecoverable messages. This session teaches how to design exception handling in iFlows, send alert notifications on failure, and use the Monitoring dashboard to investigate errors.",
+        topics: [
+          "Exception Subprocess: catching errors in an iFlow branch",
+          "Error End event vs. End event — what happens to the message",
+          "Sending email alerts on failure using the Mail adapter",
+          "Escalation events for critical unresolvable errors",
+          "Reading error messages in CPI Monitor → Message Processing"
+        ],
+        tags: ["Exception Subprocess", "Error End", "alert", "Mail adapter", "Monitor"]
+      },
+      {
+        num: "S3", title: "SFTP & File Adapter",
+        chips: ["SFTP", "polling"],
+        desc: "File-based integration is still common in B2B and legacy scenarios. CPI's SFTP Sender adapter polls a remote SFTP server for files and the SFTP Receiver adapter writes processed results back. This session covers SFTP connection setup, file polling configuration, archiving patterns, and combining SFTP with Splitter for batch file processing.",
+        topics: [
+          "Configuring SFTP Sender adapter: host, port, directory, polling interval",
+          "SFTP Receiver adapter: writing output files with dynamic naming",
+          "Managing SFTP SSH key credentials in Security Material",
+          "File archiving: moving processed files to an archive folder",
+          "Processing multi-record flat files with General Splitter"
+        ],
+        tags: ["SFTP", "File adapter", "polling", "SSH key", "archiving", "batch file"]
+      },
+      {
+        num: "S4", title: "JMS & Reliable Messaging",
+        chips: ["JMS", "async"],
+        desc: "For decoupled, reliable messaging, CPI supports the JMS (Java Message Service) adapter backed by SAP's own messaging broker. This session explains when to use JMS queues instead of synchronous calls, how to configure JMS Sender and Receiver steps, and how to implement retry logic and dead-letter handling for failed messages.",
+        topics: [
+          "When to use JMS: decoupling, guaranteed delivery, peak load buffering",
+          "Activating the Advanced Event Mesh or JMS broker on BTP",
+          "Configuring JMS Receiver adapter to write to a queue",
+          "JMS Sender adapter: consuming messages from a queue in an iFlow",
+          "Retry strategy: max retries, retry interval, dead-letter queue"
+        ],
+        tags: ["JMS", "queue", "reliable messaging", "retry", "dead-letter", "async"]
+      },
+      {
+        num: "S5", title: "Idempotency & Duplicate Handling",
+        chips: ["idempotent", "store"],
+        desc: "In distributed systems, messages can arrive more than once. CPI provides the Idempotent Process Call step and the Data Store to detect and skip duplicate messages. This session shows how to design idempotent iFlows using a correlation key (like document ID), the Data Store Write/Get steps, and how to handle the retry-vs-duplicate dilemma safely.",
+        topics: [
+          "What idempotency means in integration and why it matters",
+          "Idempotent Process Call step: how CPI tracks processed message IDs",
+          "Data Store: reading, writing, and deleting entries from iFlows",
+          "Building a manual duplicate check using Data Store Get + Router",
+          "Combining JMS retry with idempotent handling for zero-data-loss"
+        ],
+        tags: ["idempotent", "Data Store", "duplicate detection", "retry", "correlation key"]
+      }
+    ]
+  },
+
+  // ── WEEK 5 — B2B, EDI & Advanced Patterns ───────────────────────────
+  {
+    num: 5, label: "Week 5", title: "B2B, EDI & Advanced Patterns",
+    colorClass: "w5", badgeClass: "w5-badge", cardClass: "w5-card",
+    accentColor: "#EA580C", dotColor: "#FDBA74",
+    sessions: [
+      {
+        num: "S1", title: "B2B Scenarios & EDI Basics",
+        chips: ["EDI", "B2B"],
+        desc: "Business-to-business integration requires standardised document formats like EDIFACT and ANSI X12. CPI includes the EDI Extractor, EDI Splitter, and EDI to XML converter to handle these formats natively. This session introduces the B2B integration pattern, EDI terminology (envelopes, segments, elements), and how CPI's B2B capabilities accelerate partner onboarding.",
+        topics: [
+          "What EDI is: EDIFACT, ANSI X12, and their message structures",
+          "B2B integration pattern: partner agreements and acknowledgements",
+          "EDI Extractor step: reading interchange, group, and message headers",
+          "EDI Splitter: splitting interchanges into individual transactions",
+          "EDI to XML conversion and XML to EDI conversion in CPI"
+        ],
+        tags: ["EDI", "EDIFACT", "X12", "B2B", "EDI Splitter", "EDI Extractor"]
+      },
+      {
+        num: "S2", title: "Trading Partner Management",
+        chips: ["TPM", "partner profiles"],
+        desc: "SAP Integration Suite includes Trading Partner Management (TPM), a dedicated module for defining and managing B2B trading partners, their profiles, communication channels, and agreement configurations. This session walks through creating a trading partner profile, configuring an agreement, and linking it to a CPI iFlow for automated partner-specific processing.",
+        topics: [
+          "Activating Trading Partner Management in Integration Suite",
+          "Creating a Company Profile and Trading Partner Profile",
+          "Defining communication channels per partner (AS2, SFTP, HTTPS)",
+          "Building a B2B agreement: inbound and outbound transaction sets",
+          "Linking a TPM agreement to an iFlow for partner-driven routing"
+        ],
+        tags: ["TPM", "Trading Partner", "agreement", "AS2", "partner profile", "B2B"]
+      },
+      {
+        num: "S3", title: "AS2 Adapter & MDN",
+        chips: ["AS2", "MDN"],
+        desc: "AS2 (Applicability Statement 2) is the de facto standard for secure, reliable B2B document exchange over HTTPS. CPI's AS2 Sender and Receiver adapters support MDN (Message Disposition Notifications) for acknowledgement, digital signing, and encryption. This session walks through a full AS2 integration setup including certificate exchange and MDN configuration.",
+        topics: [
+          "AS2 protocol overview: signing, encryption, MDN",
+          "Configuring AS2 Sender adapter: partner ID, MDN, signature verification",
+          "Configuring AS2 Receiver adapter: endpoint, signing certificate",
+          "Exchanging AS2 certificates with trading partners",
+          "Synchronous vs. asynchronous MDN — when to use each"
+        ],
+        tags: ["AS2", "MDN", "signing", "encryption", "B2B adapter", "certificate exchange"]
+      },
+      {
+        num: "S4", title: "Process Direct & Local Integration",
+        chips: ["ProcessDirect", "local call"],
+        desc: "The ProcessDirect adapter enables direct iFlow-to-iFlow communication within the same CPI tenant without going through HTTP. This allows you to build modular, reusable sub-iFlows called by a parent orchestrator iFlow. This session shows how to design a modular integration architecture using ProcessDirect to maximise reusability and reduce duplication.",
+        topics: [
+          "What ProcessDirect is and when to prefer it over HTTP",
+          "Configuring a parent iFlow to call a child iFlow via ProcessDirect",
+          "Designing reusable sub-iFlows (e.g. logging, error notification)",
+          "Passing message body and headers between parent and child iFlows",
+          "Debugging ProcessDirect flows using Message Monitor trace"
+        ],
+        tags: ["ProcessDirect", "sub-iFlow", "modular design", "reusability", "orchestration"]
+      },
+      {
+        num: "S5", title: "CI/CD & Transport Management",
+        chips: ["transport", "pipeline"],
+        desc: "CPI artifacts — iFlows, mappings, value maps — need to be promoted through landscapes (Dev → Test → Production) in a controlled, auditable way. This session covers CPI's Content Transport mechanism, integration with SAP Cloud Transport Management Service (TMS), and how to automate iFlow deployment using the CPI OData API in a CI/CD pipeline.",
+        topics: [
+          "CPI Content Transport: export and import of integration packages",
+          "Activating SAP Cloud Transport Management (TMS) on BTP",
+          "Creating transport routes and nodes in TMS for CPI",
+          "Automating deployment with CPI OData API and CI/CD tools",
+          "Rollback and version control strategies for CPI artifacts"
+        ],
+        tags: ["TMS", "Content Transport", "CI/CD", "OData API", "deployment automation"]
+      }
+    ]
+  },
+
+  // ── WEEK 6 — Real-time Integration Project ──────────────────────────
+  {
+    num: 6, label: "Week 6", title: "Real-time Integration Project",
+    colorClass: "w6", badgeClass: "w6-badge", cardClass: "w6-card",
+    accentColor: "#0891B2", dotColor: "#67E8F9",
+    sessions: [
+      {
+        num: "S1", title: "Architecture Planning & Stories",
+        chips: ["design", "breakdown"],
+        desc: "Real integration projects start with a clear end-to-end architecture. This session teaches how to analyse a business integration requirement, map the systems involved (source, target, intermediaries), choose the right adapters and patterns, and break the work into development stories — just like an actual sprint planning session at an SAP customer engagement.",
+        topics: [
+          "Translating business requirements into integration flow diagrams",
+          "Selecting adapters and patterns: sync vs. async, push vs. poll",
+          "Identifying transformation complexity: simple map vs. XSLT vs. Groovy",
+          "Writing integration user stories with acceptance criteria",
+          "Deciding on error handling, retry, and monitoring strategy upfront"
+        ],
+        tags: ["architecture", "user stories", "sprint planning", "adapter selection", "pattern design"]
+      },
+      {
+        num: "S2", title: "Core iFlow Build",
+        chips: ["iFlow", "end-to-end"],
+        desc: "With the architecture defined, you implement the core iFlow: sender adapter, message mapping, business logic (Groovy or XSLT), and receiver adapter. This session focuses on building a production-quality CPI integration covering the project's primary data flow with proper logging and trace instrumentation.",
+        topics: [
+          "Structuring the iFlow: sender → processing → receiver",
+          "Implementing the main message mapping with field-level transformations",
+          "Adding Groovy scripts for dynamic header setting and enrichment",
+          "Configuring the target system receiver adapter with security material",
+          "Using Message Log steps to capture payload at key stages"
+        ],
+        tags: ["iFlow build", "message mapping", "Groovy enrichment", "receiver adapter", "logging"]
+      },
+      {
+        num: "S3", title: "Error Handling & Alerting",
+        chips: ["exception", "notifications"],
+        desc: "A production integration must never fail silently. This session implements the exception handling strategy decided in week one: exception sub-processes, Mail adapter alerts, failed message re-processing via the CPI Monitor, and a Data Store-based audit log that records every processed document with its outcome.",
+        topics: [
+          "Implementing Exception Subprocess in the core iFlow",
+          "Routing error messages to a Mail adapter for team notifications",
+          "Writing error details to a Data Store entry for audit purposes",
+          "Using the Retry step in JMS-backed scenarios for automatic recovery",
+          "Reprocessing failed messages from the CPI Monitor manually"
+        ],
+        tags: ["Exception Subprocess", "Mail alert", "Data Store audit", "retry", "Monitor reprocess"]
+      },
+      {
+        num: "S4", title: "Large Volume & Performance",
+        chips: ["bulk", "performance"],
+        desc: "Enterprise integrations must handle thousands of records efficiently. This session optimises the project iFlow for large payloads: using Splitter to process records in chunks, tuning JMS queue batch sizes, applying streaming for large file transfers via SFTP, and measuring throughput in the CPI Monitor dashboard.",
+        topics: [
+          "Splitting large message payloads with the Iterating Splitter",
+          "Tuning JMS queue batch size and polling interval for throughput",
+          "SFTP streaming for large file transfers without memory overflow",
+          "Measuring message processing time and throughput in Monitor",
+          "Identifying and removing bottleneck steps using trace analysis"
+        ],
+        tags: ["Splitter", "JMS batch", "SFTP streaming", "throughput", "performance tuning"]
+      },
+      {
+        num: "S5", title: "Deploy, Monitor & Hand-off",
+        chips: ["deploy", "monitoring"],
+        desc: "The final session promotes the completed integration to a production-like tenant using TMS transport, performs end-to-end smoke testing, sets up operational monitoring dashboards, and documents the integration for the support team — completing the full project lifecycle from design to handover.",
+        topics: [
+          "Transporting the integration package to the target tenant via TMS",
+          "End-to-end smoke testing: triggering the iFlow and verifying target system",
+          "Setting up CPI Monitor alerts and custom message search filters",
+          "Documenting the iFlow: adapter config, mapping logic, error contacts",
+          "Handover checklist: credentials, certificates, SLA, support runbook"
+        ],
+        tags: ["TMS deploy", "smoke test", "Monitor", "documentation", "handover", "SLA"]
+      }
+    ]
+  }
+];
+
+function buildCourseMap() {
+  const container = document.getElementById('courseMap');
+  weeks.forEach((week, wi) => {
+    const section = document.createElement('div');
+    section.className = 'week-section';
+    section.style.animationDelay = `${wi * 0.12 + 0.3}s`;
+
+    const header = `
+      <div class="week-header">
+        <span class="week-number">${week.label}</span>
+        <span class="week-badge ${week.badgeClass}">${week.title}</span>
+        <div class="week-line"></div>
+      </div>`;
+
+    const cards = week.sessions.map((s, si) => {
+      if (s.tbd) {
+        return `<div class="session-card ${week.cardClass} tbd">
+          <div class="s-num">${s.num}</div>
+          <div class="s-title" style="opacity:0.4">Coming soon</div>
+        </div>`;
+      }
+      const chips = s.chips.map(c => `<span class="chip">${c}</span>`).join('');
+      return `<div class="session-card ${week.cardClass}" onclick="openPanel(${week.num-1},${si},event)" data-week="${week.num-1}" data-session="${si}">
+        <div class="s-num">${s.num}</div>
+        <div class="s-title">${s.title}</div>
+        <div class="s-chips">${chips}</div>
+      </div>`;
+    }).join('');
+
+    section.innerHTML = header + `<div class="sessions">${cards}</div>`;
+    container.appendChild(section);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.week-section').forEach(el => observer.observe(el));
+}
+
+function openPanel(weekIdx, sessionIdx, event) {
+  const week = weeks[weekIdx];
+  const session = week.sessions[sessionIdx];
+  if (session.tbd) return;
+
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  const size = Math.max(rect.width, rect.height) * 2;
+  ripple.className = 'ripple';
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${event.clientX - rect.left - size/2}px;top:${event.clientY - rect.top - size/2}px`;
+  card.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+
+  document.getElementById('panelWeekTag').textContent = `${week.label} · ${week.title}`;
+  document.getElementById('panelWeekTag').className = `panel-week-tag ${week.badgeClass}`;
+  document.getElementById('panelSessionNum').textContent = `Session ${session.num}`;
+  document.getElementById('panelTitle').textContent = session.title;
+
+  const content = document.getElementById('panelContent');
+  content.innerHTML = `
+    <div class="panel-loader">
+      <div class="skeleton" style="height:14px;width:90%"></div>
+      <div class="skeleton" style="height:14px;width:75%"></div>
+      <div class="skeleton" style="height:14px;width:82%"></div>
+      <div class="skeleton" style="height:14px;width:60%"></div>
+      <div style="height:8px"></div>
+      <div class="skeleton" style="height:12px;width:40%"></div>
+      <div style="height:4px"></div>
+      ${[1,2,3,4,5].map(() => `<div class="skeleton" style="height:11px;width:${70+Math.random()*25|0}%"></div>`).join('')}
+    </div>`;
+
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('detailPanel').classList.add('open');
+
+  setTimeout(() => {
+    const topicItems = session.topics.map(t =>
+      `<li><span class="topic-dot" style="background:${week.dotColor}"></span>${t}</li>`
+    ).join('');
+    const tagChips = session.tags.map(t =>
+      `<span class="panel-chip" style="background:${week.accentColor}22;color:${week.dotColor};border:0.5px solid ${week.dotColor}44">${t}</span>`
+    ).join('');
+
+    content.style.opacity = '0';
+    content.innerHTML = `
+      <p class="panel-desc">${session.desc}</p>
+      <div class="panel-section-title">What you'll learn</div>
+      <ul class="topic-list">${topicItems}</ul>
+      <div class="panel-section-title">Topics & tools</div>
+      <div class="panel-chips">${tagChips}</div>`;
+
+    requestAnimationFrame(() => {
+      content.style.transition = 'opacity 0.4s ease';
+      content.style.opacity = '1';
+    });
+  }, 900);
+}
+
+function closePanel() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('detailPanel').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+buildCourseMap();
+</script>
+</body>
+</html>
